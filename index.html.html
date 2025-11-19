@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UnRoute - Join the Tribe</title>
+    
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <a href="#" class="back-link">
+                <span>←</span> Back to Website
+            </a>
+            
+            <div class="left-content">
+                <h1 class="welcome-title">
+                    Welcome to the <span class="highlight">Tribe!</span>
+                </h1>
+                <p class="welcome-description">
+                    Join India's fastest-growing community of bikers, explorers, and road lovers. 
+                    Whether you ride solo or with a crew — your journey starts here.
+                </p>
+            </div>
+
+            <div class="toggle-buttons">
+                <button class="toggle-btn" id="loginToggle" onclick="showView('login')">
+                    Login
+                </button>
+                <button class="toggle-btn active" id="signupToggle" onclick="showView('signup')">
+                    Sign Up
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="form-header">
+                <div class="logo">
+                    <div class="logo-icon">X</div>
+                    <span>UnRoute</span>
+                </div>
+                <div class="country-selector">
+                    <span>🇮🇳</span>
+                    <span>India</span>
+                    <span>▼</span>
+                </div>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div class="form-view active" id="signupView">
+                <h2 class="form-title">
+                    <span class="highlight">KICKSTART</span> YOUR RIDE!
+                </h2>
+                <p class="form-subtitle">Hop On – The Crew's Waiting!</p>
+
+                <form id="signupForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="firstName" 
+                                    class="form-input" 
+                                    placeholder="First Name"
+                                    required
+                                >
+                            </div>
+                            <div class="error-message" id="firstNameError">This field is required</div>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="lastName" 
+                                    class="form-input" 
+                                    placeholder="Last Name"
+                                    required
+                                >
+                            </div>
+                            <div class="error-message" id="lastNameError">This field is required</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉</span>
+                            <input 
+                                type="email" 
+                                id="signupEmail" 
+                                class="form-input with-icon" 
+                                placeholder="Email"
+                                required
+                            >
+                        </div>
+                        <div class="error-message" id="signupEmailError">Please enter a valid email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="signupPassword" 
+                                class="form-input with-icon with-toggle" 
+                                placeholder="Password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('signupPassword')">
+                                👁
+                            </button>
+                        </div>
+                        <div class="error-message" id="signupPasswordError">Password must be at least 8 characters</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="confirmPassword" 
+                                class="form-input with-icon with-toggle" 
+                                placeholder="Confirm Password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                                👁
+                            </button>
+                        </div>
+                        <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Sign Up
+                        <span>🚀</span>
+                    </button>
+                </form>
+
+                <div class="divider">or register with</div>
+
+                <div class="social-buttons">
+                    <button class="social-btn" onclick="socialLogin('Google')">
+                        <svg class="social-icon" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        Google
+                    </button>
+                    <button class="social-btn" onclick="socialLogin('Apple')">
+                        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                        </svg>
+                        Apple
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <div class="form-view" id="loginView">
+                <h2 class="form-title">
+                    <span class="highlight">LOG IN</span> TO YOUR GARAGE!
+                </h2>
+                <p class="form-subtitle">Let's Burn Miles, Not Time. Login!</p>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉</span>
+                            <input 
+                                type="email" 
+                                id="loginEmail" 
+                                class="form-input with-icon" 
+                                placeholder="Email"
+                                required
+                            >
+                        </div>
+                        <div class="error-message" id="loginEmailError">Please enter a valid email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input 
+                                type="password" 
+                                id="loginPassword" 
+                                class="form-input with-icon with-toggle" 
+                                placeholder="Password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                                👁
+                            </button>
+                        </div>
+                        <div class="error-message" id="loginPasswordError">Password must be at least 8 characters</div>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#" onclick="forgotPassword(event)">Forgot Password ?</a>
+                    </div>
+
+                    <div class="divider">or</div>
+
+                    <div class="social-buttons">
+                        <button type="button" class="social-btn" onclick="socialLogin('Google')">
+                            <svg class="social-icon" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                            Login with Google
+                        </button>
+                        <button type="button" class="social-btn" onclick="socialLogin('Apple')">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                            </svg>
+                            Login with Apple
+                        </button>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Log In
+                        <span>🚀</span>
+                    </button>
+                </form>
+
+                <div class="footer-text">
+                    Don't have an account? <a href="#" onclick="showView('signup'); return false;">Sign Up</a>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" onclick="openSocial('twitter'); return false;" aria-label="Twitter">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" onclick="openSocial('linkedin'); return false;" aria-label="LinkedIn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" onclick="openSocial('instagram'); return false;" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <span>✓</span>
+        <span id="successText">Form submitted successfully!</span>
+    </div>
+
+    
+    <!-- ==================== HOME PAGE ==================== -->
+    <!-- This is the complete home page that appears after login -->
+    <div class="home-page" id="homePage">
+        <!-- Header with navigation -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">X</div>
+                    <span>UnRoute</span>
+                </div>
+                <nav class="header-nav">
+                    <a href="#" class="nav-link active">Home</a>
+                    <a href="#" class="nav-link">About Us</a>
+                    <a href="#" class="nav-link">Reviews</a>
+                    <a href="#" class="nav-link">Help</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="join-tribe-btn">Join The Tribe</button>
+                <button class="icon-btn">🔔</button>
+                <button class="icon-btn">💬</button>
+            </div>
+        </header>
+
+        <!-- Main Layout: 3 columns -->
+        <div class="home-layout">
+            <!-- Left Sidebar: Navigation Menu -->
+            <aside class="left-sidebar">
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item active" onclick="navigateTo('Dashboard')">
+                        <span>📊</span>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="sidebar-item" onclick="navigateTo('Explore Rides')">
+                        <span>🗺️</span>
+                        <span>Explore Rides</span>
+                    </li>
+                    <li class="sidebar-item" onclick="navigateTo('Tribe Feed')">
+                        <span>👥</span>
+                        <span>Tribe Feed</span>
+                    </li>
+                    <li class="sidebar-item" onclick="navigateTo('Garage Vault')">
+                        <span>🏍️</span>
+                        <span>Garage Vault</span>
+                    </li>
+                    <li class="sidebar-item" onclick="navigateTo('Rent-A-Gear')">
+                        <span>🛒</span>
+                        <span>Rent-A-Gear</span>
+                    </li>
+                    <li class="sidebar-item" onclick="navigateTo('Events &amp; Calendar')">
+                        <span>📅</span>
+                        <span>Events &amp; Calendar</span>
+                    </li>
+                    <li class="sidebar-item" onclick="navigateTo('Profile &amp; Settings')">
+                        <span>⚙️</span>
+                        <span>Profile &amp; Settings</span>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Main Content: Scrollable center area -->
+            <main class="main-content">
+                <!-- Greeting Section -->
+                <div class="greeting">
+                    <h1>Hello, <span id="userName">Vedant</span></h1>
+                    <p>Welcome back, Pilot!</p>
+                </div>
+
+                <!-- Rides For You Section -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Rides For You</h2>
+                        <a href="#" class="view-more" onclick="viewMore('rides'); return false;">View More &gt;</a>
+                    </div>
+                    
+                    <!-- Tabs for filtering rides -->
+                    <div class="tabs">
+                        <button class="tab active" onclick="switchTab('Most Popular')">Most Popular</button>
+                        <button class="tab" onclick="switchTab('Long Rides')">Long Rides</button>
+                        <button class="tab" onclick="switchTab('Quick Rides')">Quick Rides</button>
+                    </div>
+                    
+                    <!-- Ride cards grid -->
+                    <div class="cards-grid">
+                        <div class="ride-card">
+                            <div class="ride-image">🏔️</div>
+                            <div class="ride-info">
+                                <div class="ride-name">Leh Ladakh Ride</div>
+                                <div class="ride-details">
+                                    <span>⏱️ 9 Days</span>
+                                    <span>📍 580 Kms</span>
+                                </div>
+                                <div class="ride-group">King's Club</div>
+                            </div>
+                        </div>
+                        
+                        <div class="ride-card">
+                            <div class="ride-image">🌊</div>
+                            <div class="ride-info">
+                                <div class="ride-name">Konkan Ride</div>
+                                <div class="ride-details">
+                                    <span>⏱️ 5 Days</span>
+                                    <span>📍 320 Kms</span>
+                                </div>
+                                <div class="ride-group">Rides Hub</div>
+                            </div>
+                        </div>
+                        
+                        <div class="ride-card">
+                            <div class="ride-image">⛰️</div>
+                            <div class="ride-info">
+                                <div class="ride-name">Weekend Gateway</div>
+                                <div class="ride-details">
+                                    <span>⏱️ 2 Days</span>
+                                    <span>📍 120 Kms</span>
+                                </div>
+                                <div class="ride-group">Vedant</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pilot Posts Section -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Pilot Posts</h2>
+                        <a href="#" class="view-more" onclick="viewMore('posts'); return false;">View More &gt;</a>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">WS</div>
+                                <div class="post-username">Wandering Soul</div>
+                            </div>
+                            <div class="post-image">🏍️</div>
+                            <div class="post-content">
+                                <div class="post-description">150 km. 3 hills. 0 regrets</div>
+                                <div class="post-details">Sunrise at Tiger Point, breakfast at Mapro Garden...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">RR</div>
+                                <div class="post-username">Road Rider</div>
+                            </div>
+                            <div class="post-image">🌄</div>
+                            <div class="post-content">
+                                <div class="post-description">Mountain magic at 3000m</div>
+                                <div class="post-details">Best ride of the year with the crew...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">NK</div>
+                                <div class="post-username">Night King</div>
+                            </div>
+                            <div class="post-image">🌃</div>
+                            <div class="post-content">
+                                <div class="post-description">City lights, bike nights</div>
+                                <div class="post-details">Midnight cruise through the city streets...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Garage Vault Section -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Garage Vault</h2>
+                        <a href="#" class="view-more" onclick="viewMore('garage'); return false;">View More &gt;</a>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="garage-card">
+                            <div class="post-header">
+                                <div class="post-avatar">AF</div>
+                                <div class="post-username">Accessoriesfreak</div>
+                            </div>
+                            <div class="garage-image">🏍️</div>
+                            <div class="ride-name">Angar Voodhan</div>
+                            <div class="post-details">Modified Meteor 350</div>
+                        </div>
+                        
+                        <div class="garage-card">
+                            <div class="post-header">
+                                <div class="post-avatar">MG</div>
+                                <div class="post-username">Motor Guru</div>
+                            </div>
+                            <div class="garage-image">🏍️</div>
+                            <div class="ride-name">Thunder Beast</div>
+                            <div class="post-details">Royal Enfield Himalayan</div>
+                        </div>
+                        
+                        <div class="garage-card">
+                            <div class="post-header">
+                                <div class="post-avatar">SK</div>
+                                <div class="post-username">Speed King</div>
+                            </div>
+                            <div class="garage-image">🏍️</div>
+                            <div class="ride-name">Red Rocket</div>
+                            <div class="post-details">KTM Duke 390</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rent-A-Gear Section -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Rent-A-Gear</h2>
+                        <a href="#" class="view-more" onclick="viewMore('rent'); return false;">View More &gt;</a>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="rent-card">
+                            <div class="rent-image">🧥</div>
+                            <div class="ride-name">Raida Riding Jacket</div>
+                            <div class="rent-price">
+                                <div>
+                                    <div class="price">₹300</div>
+                                    <div class="period">Per Day</div>
+                                </div>
+                            </div>
+                            <button class="rent-btn" onclick="rentGear('Raida Riding Jacket')">Rent Now</button>
+                        </div>
+                        
+                        <div class="rent-card">
+                            <div class="rent-image">🪖</div>
+                            <div class="ride-name">Haseen Helmet</div>
+                            <div class="rent-price">
+                                <div>
+                                    <div class="price">₹300</div>
+                                    <div class="period">Per Day</div>
+                                </div>
+                            </div>
+                            <button class="rent-btn" onclick="rentGear('Haseen Helmet')">Rent Now</button>
+                        </div>
+                        
+                        <div class="rent-card">
+                            <div class="rent-image">🧤</div>
+                            <div class="ride-name">Studs Riding Gloves</div>
+                            <div class="rent-price">
+                                <div>
+                                    <div class="price">₹50</div>
+                                    <div class="period">Per Day</div>
+                                </div>
+                            </div>
+                            <button class="rent-btn" onclick="rentGear('Studs Riding Gloves')">Rent Now</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Special Events Section -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Special Events</h2>
+                        <a href="#" class="view-more" onclick="viewMore('events'); return false;">View More &gt;</a>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">RE</div>
+                                <div class="post-username">Royal Events</div>
+                            </div>
+                            <div class="post-image">🎪</div>
+                            <div class="post-content">
+                                <div class="post-description">Annual Bike Rally 2025</div>
+                                <div class="post-details">Join 500+ riders for the biggest rally of the year...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">MC</div>
+                                <div class="post-username">Motor Club</div>
+                            </div>
+                            <div class="post-image">🏁</div>
+                            <div class="post-content">
+                                <div class="post-description">Weekend Track Day</div>
+                                <div class="post-details">Test your skills on the professional race track...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="post-avatar">BC</div>
+                                <div class="post-username">Biker Community</div>
+                            </div>
+                            <div class="post-image">🎵</div>
+                            <div class="post-content">
+                                <div class="post-description">Bike &amp; Music Festival</div>
+                                <div class="post-details">3 days of rides, music, and good vibes...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Right Sidebar: User Profile and Stats -->
+            <aside class="right-sidebar">
+                <!-- User Profile -->
+                <div class="profile-card">
+                    <div class="profile-avatar">V</div>
+                    <div class="profile-name" id="profileName">Vedant</div>
+                </div>
+
+                <!-- My Bike -->
+                <div class="bike-section">
+                    <div class="sidebar-section-title">My Bike</div>
+                    <div class="bike-image">🏍️</div>
+                    <div class="bike-name">Meteor 350 (UpTo)</div>
+                </div>
+
+                <!-- Ride Statistics -->
+                <div class="stats">
+                    <div class="sidebar-section-title">Ride Statistics</div>
+                    <div class="stat-item">
+                        <div class="stat-value">32</div>
+                        <div class="stat-label">Rides Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">3128</div>
+                        <div class="stat-label">Kms Covered</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">3h 47m</div>
+                        <div class="stat-label">Ride time</div>
+                    </div>
+                </div>
+
+                <!-- Ride Buddies -->
+                <div class="buddies">
+                    <div class="sidebar-section-title">Ride Buddies</div>
+                    <div class="avatar-group">
+                        <div class="buddy-avatar">AK</div>
+                        <div class="buddy-avatar">RJ</div>
+                        <div class="buddy-avatar">SM</div>
+                        <div class="buddy-avatar">PK</div>
+                        <div class="buddy-avatar">NK</div>
+                        <div class="buddy-avatar">+5</div>
+                    </div>
+                </div>
+
+                <!-- Clubs Joined -->
+                <div class="clubs">
+                    <div class="sidebar-section-title">Clubs Joined</div>
+                    <div class="avatar-group">
+                        <div class="buddy-avatar">KC</div>
+                        <div class="buddy-avatar">RH</div>
+                        <div class="buddy-avatar">MB</div>
+                        <div class="buddy-avatar">+3</div>
+                    </div>
+                </div>
+
+                <!-- Logout Button -->
+                <button class="logout-btn" onclick="showLoginPage()">🚪 Logout</button>
+            </aside>
+        </div>
+    </div>
+
+</body>
+</html>
